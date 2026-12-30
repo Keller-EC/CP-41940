@@ -1,0 +1,18 @@
+services:
+  vuln:
+    build: ./lab
+    container_name: cve-2026-41940-vuln
+    environment:
+      MODE: vuln
+    ports:
+      - "127.0.0.1:18087:2087"
+    restart: unless-stopped
+
+  patched:
+    build: ./lab
+    container_name: cve-2026-41940-patched
+    environment:
+      MODE: patched
+    ports:
+      - "127.0.0.1:18088:2087"
+    restart: unless-stopped
